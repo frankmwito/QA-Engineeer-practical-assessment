@@ -1,0 +1,82 @@
+# UI Testing
+
+# Login Page Functionalities/Requirements
+1. Email Field input
+2. Password Field input
+3. Login Button
+
+
+# Five Functional Test Cases
+
+TC01 - Successful Login with Valid Credentials
+- Steps: Enter a registered email and correct password, click Login.
+- Expected: User is redirected to the dashboard/home page and a session is established.
+
+TC02 - Email Field Accepts Valid Email Format
+- Steps: Enter a properly formatted email (e.g., user@example.com) in the email field.
+- Expected: The field accepts the input without validation errors.
+
+TC03 - Password Field Masks Input
+- Steps: Type any characters into the password field.
+- Expected: Characters are obscured (shown as dots or asterisks) to protect user privacy.
+
+TC04 - Login Button is Clickable Only When Both Fields Are Populated
+- Steps: Leave one or both fields empty, then attempt to click Login. Then fill both and click again.
+- Expected: Clicking Login with empty fields does not submit the form (button is disabled or inline validation fires); clicking with both fields populated submits successfully.
+
+TC05 - Page Loads Correctly and All Elements Are Visible
+- Steps: Navigate to the login URL.
+- Expected: Email field, password field, and Login button are all visible, properly labeled, and interactive without any console errors.
+
+
+# Three Negative Test Cases
+
+NTC01 - Login with Incorrect Password
+- Steps: Enter a valid registered email and an incorrect password, click Login.
+- Expected: Login is rejected and an error message such as "Invalid email or password" is displayed. The user remains on the login page.
+
+NTC02 - Login with Unregistered Email
+- Steps: Enter an email that does not exist in the system along with any password, click Login.
+- Expected: An appropriate error message is shown (e.g., "Account not found"). No account information is leaked.
+
+NTC03 - Login with Empty Fields
+- Steps: Leave both the email and password fields blank, click Login.
+- Expected: Validation errors are displayed for both fields (e.g., "Email is required", "Password is required") and no network request is made.
+
+
+# Three Possible Bugs
+
+Bug 1 - No Rate Limiting on Failed Login Attempts
+- Description: The login form allows unlimited consecutive failed attempts without locking the account or showing a CAPTCHA.
+- Risk: Enables brute-force attacks against user accounts.
+
+Bug 2 - Sensitive Error Messages Reveal Account Existence
+- Description: The error message distinguishes between "Email not found" and "Wrong password", allowing an attacker to enumerate valid email addresses.
+- Risk: Information disclosure that aids targeted attacks. Error messages should be generic (e.g., "Invalid email or password").
+
+Bug 3 - Password Field Text Becomes Visible on Form Autofill
+- Description: When the browser autofills credentials, the password is briefly displayed as plain text before the field re-applies masking, or the masking is never applied to autofilled values.
+- Risk: Shoulder-surfing exposure; also indicates the password masking is implemented incorrectly.
+
+
+# How to Automate the Login Page UI Tests with Selenium
+
+1.The first thing i would do when testing with selenium is to choose a model for the Test Automation solution
+which would be POM -> Page Object Model whereby run the classes i.e., pages, locators and testcases in parallell to make autoediting of the 
+test automation easier(maintainability and Scalabity) and reduce hardcording 
+
+2.Prepare the test automation environments  - install python, pytest - for python tests, install selenium and html report libraries
+
+3.Have a setup and teardown fixture (Cross Browser) for the test automation sessions and define scope in it i.e "function/class" 
+
+4.Create a Base Page Class with all the test interactions i.e click button
+
+5.Create a Base Test class calling the setup and teardown fixture (autouse=True)
+
+6.Create page class for the login page - define the interactions happening on the UI i.e input email field and etc.
+
+7.Create an Asset class with the locators/elements for the login page
+
+8.Call the elements/loators in the respective login page
+
+9.Create a test class - call the BASE test class here and assert the test cases defined above with different test functions
